@@ -2,7 +2,9 @@
 
 Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Superb lyrebird male.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- edit 2 seal 2 export 2 finish 2
 ## Try the published project
 
 ```sh
-nest demo chapter_lock@0.1.1
+nest demo chapter_lock@0.1.2
 blyxc native-run chapter_lock-demo/main.blyx
 ```
 
-Install with `nest add chapter_lock@0.1.1` and import `vendor::chapter_lock::chapter_lock`.
+Install with `nest add chapter_lock@0.1.2` and import `vendor::chapter_lock::chapter_lock`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

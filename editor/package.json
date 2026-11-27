@@ -2,7 +2,7 @@
   "name": "blyx-chapter-lock",
   "displayName": "Chapter Lock for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot.",
   "license": "MIT",
   "engines": {
