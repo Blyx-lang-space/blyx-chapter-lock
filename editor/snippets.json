@@ -1,0 +1,27 @@
+{
+  "chapter_lock_start": {
+    "prefix": "chapter_lock_start",
+    "body": "chapter_lock_start()",
+    "description": "Chapter Lock \u00b7 Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot."
+  },
+  "chapter_lock_step": {
+    "prefix": "chapter_lock_step",
+    "body": "chapter_lock_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Chapter Lock \u00b7 Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot."
+  },
+  "chapter_lock_command": {
+    "prefix": "chapter_lock_command",
+    "body": "chapter_lock_command(${1:snapshot})",
+    "description": "Chapter Lock \u00b7 Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot."
+  },
+  "chapter_lock_replay": {
+    "prefix": "chapter_lock_replay",
+    "body": "chapter_lock_replay(${1:events}, ${2:values})",
+    "description": "Chapter Lock \u00b7 Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot."
+  },
+  "Import chapter_lock": {
+    "prefix": "use_chapter_lock",
+    "body": "use vendor::chapter_lock::chapter_lock;",
+    "description": "Import the installed Chapter Lock module"
+  }
+}

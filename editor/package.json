@@ -1,0 +1,28 @@
+{
+  "name": "blyx-chapter-lock",
+  "displayName": "Chapter Lock for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Prevent a book export from racing a new chapter edit by sealing a numbered manuscript snapshot.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/chapter_lock.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-chapter-lock.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
