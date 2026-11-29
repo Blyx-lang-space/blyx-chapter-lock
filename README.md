@@ -8,6 +8,9 @@ Publishing and collaboration · framework · 0.1.2
 
 Framework bird: Superb lyrebird male.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-chapter-lock](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-chapter-lock.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-chapter-lock)
+
 ## Drive the workflow
 
 Start with `chapter_lock_start()`. For each event call `chapter_lock_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `chapter_lock_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
