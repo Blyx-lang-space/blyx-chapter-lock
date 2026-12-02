@@ -1,0 +1,59 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use chapter_lock;
+
+pub fn chapter_lock_verify_install() -> i64 {
+    let mut state = chapter_lock_start();
+    state = chapter_lock_step(state, "edit", 2.0);
+    if (chapter_lock_command(state)) != "record_revision" { return 1; }
+    state = chapter_lock_step(state, "seal", 2.0);
+    if (chapter_lock_command(state)) != "freeze_manuscript" { return 2; }
+    state = chapter_lock_step(state, "export", 2.0);
+    if (chapter_lock_command(state)) != "render_book" { return 3; }
+    state = chapter_lock_step(state, "finish", 1.0);
+    if (chapter_lock_command(state)) != "reject" { return 4; }
+    state = chapter_lock_step(state, "finish", 2.0);
+    if (chapter_lock_command(state)) != "index_edition" { return 5; }
+    if (len(chapter_lock_step([], "bad", 0.0))) != 0 { return 6; }
+    if (chapter_lock_command(chapter_lock_step(chapter_lock_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(chapter_lock_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "edit");
+    events = args_push(events, "seal");
+    events = args_push(events, "export");
+    events = args_push(events, "finish");
+    if (chapter_lock_command(chapter_lock_replay(events, [2, 2, 2, 2]))) != "index_edition" { return 9; }
+    let branch_0 = chapter_lock_step([0, 0, 0], "edit", 1.0);
+    if (at(branch_0, 0) == 0.0 && at(branch_0, 1) == 1.0 && chapter_lock_command(branch_0) == "record_revision") != true { return 10; }
+    let branch_1 = chapter_lock_step([0, 1, 0], "seal", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && chapter_lock_command(branch_1) == "freeze_manuscript") != true { return 11; }
+    let branch_2 = chapter_lock_step([1, 0, 0], "export", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && chapter_lock_command(branch_2) == "render_book") != true { return 12; }
+    let branch_3 = chapter_lock_step([2, 0, 0], "fail", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && chapter_lock_command(branch_3) == "retry_export") != true { return 13; }
+    let branch_4 = chapter_lock_step([2, 0, 0], "finish", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && chapter_lock_command(branch_4) == "index_edition") != true { return 14; }
+    let branch_5 = chapter_lock_step([1, 0, 0], "unseal", 0.0);
+    if (at(branch_5, 0) == 0.0 && at(branch_5, 1) == 0.0 && chapter_lock_command(branch_5) == "permit_edits") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn chapter_lock_check_name(code: i64) -> str {
+    if code == 1 { return "edit 2.0: record_revision"; }
+    if code == 2 { return "seal 2.0: freeze_manuscript"; }
+    if code == 3 { return "export 2.0: render_book"; }
+    if code == 4 { return "finish 1.0: reject"; }
+    if code == 5 { return "finish 2.0: index_edition"; }
+    if code == 6 { return "len(chapter_lock_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "chapter_lock_command(chapter_lock_step(chapter_lock_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(chapter_lock_replay(args_new(), [1]))"; }
+    if code == 9 { return "chapter_lock_command(chapter_lock_replay(events, [2, 2, 2, 2]))"; }
+    if code == 10 { return "at(branch_0, 0) == 0.0 && at(branch_0, 1) == 1.0 && chapter_lock_command(branch_0) == \"record_revision\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && chapter_lock_command(branch_1) == \"freeze_manuscript\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && chapter_lock_command(branch_2) == \"render_book\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && chapter_lock_command(branch_3) == \"retry_export\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && chapter_lock_command(branch_4) == \"index_edition\""; }
+    if code == 15 { return "at(branch_5, 0) == 0.0 && at(branch_5, 1) == 0.0 && chapter_lock_command(branch_5) == \"permit_edits\""; }
+    ""
+}
