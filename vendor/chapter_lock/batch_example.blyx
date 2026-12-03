@@ -1,0 +1,13 @@
+use std::cli;
+use chapter_lock;
+use batch;
+
+fn main() {
+    let first = chapter_lock_replay_chunk(chapter_lock_start(), args_push(args_push(args_new(), "edit"), "unrecognized"), [2.0, 0]);
+    let checkpoint = chapter_lock_resume(first);
+    let tail = chapter_lock_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "seal"), "export"), "finish"), [2.0, 2.0, 2.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(chapter_lock_command(checkpoint));
+    println!(chapter_lock_command(chapter_lock_resume(tail)));
+}
